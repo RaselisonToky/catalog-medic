@@ -89,7 +89,7 @@
   };
 
   const kinds = [
-    { key: "sku", title: "Two items, one SKU", why: "A sale of one can count down the stock of the other, and the wrong item can ship. Fine only if both are truly the same item." },
+    { key: "sku", title: "Two items, one SKU", why: "Packing slips, shipping apps and stock sync read the SKU, so they treat both as one item. Fine only if both are truly the same item." },
     { key: "copied", title: "Page describes another product", why: "The page was copied from another product and still names it." },
     { key: "same", title: "Same description on several pages", why: "Shoppers cannot tell the items apart, and Google sees duplicate pages." },
     { key: "empty", title: "In stock, no description", why: "A page with no words sells less and rarely shows up on Google." },

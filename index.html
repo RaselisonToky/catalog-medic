@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Catalog Medic: find and fix the errors in your Shopify catalog</title>
-<meta name="description" content="I read every product page in your Shopify store, find the wrong SKUs, the copied pages and the empty ones, then fix them. Back in 24 hours.">
+<meta name="description" content="Catalog Medic is software that scans every product page of a Shopify store, finds wrong SKUs, copied pages and empty pages, and writes the fixes into one import file. Delivered within 24 hours.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   :root { --ink: #111; --soft: #555; --line: #e2e2e2; --paper: #fff; --tint: #f6f6f4; --bad: #c62828; --ok: #1a7f37; }
@@ -19,6 +19,8 @@
   .mark::before { left: 9px; top: 4px; width: 4px; height: 14px; }
   .mark::after { left: 4px; top: 9px; width: 14px; height: 4px; }
   header.top a { color: var(--ink); font-size: 15px; }
+  .menu { display: flex; gap: 18px; }
+  footer nav { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 8px; }
   .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
   h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 54px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 22px; }
   .lede { font-size: 20px; color: var(--soft); margin: 0 0 28px; }
@@ -72,15 +74,15 @@
 <div class="wrap">
   <header class="top">
     <div class="brand"><span class="mark" aria-hidden="true"></span>Catalog Medic</div>
-    <a href="#price">$299, one time</a>
+    <nav class="menu"><a href="#price">Pricing</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a><a href="privacy.html">Privacy</a></nav>
   </header>
 
   <div class="hero">
     <div>
       <h1>Your catalog has mistakes that ship the wrong item.</h1>
-      <p class="lede">I read every product page in your Shopify store. I find the wrong SKUs, the pages copied from another product, and the empty ones. Then I fix them and rewrite the weak pages. Back in 24 hours.</p>
+      <p class="lede">Catalog Medic is software that scans every product page in your Shopify store. It finds the wrong SKUs, the pages copied from another product, and the empty ones. Then it writes the fixes and rewrites the weak pages, in one file you import. Delivered within 24 hours.</p>
       <a class="cta" href="#price">Fix my catalog</a>
-      <a class="ghost" href="mailto:tokyraselison.nantenaina@gmail.com?subject=Free%20check%20for%20my%20store">Get 3 errors free</a>
+      <a class="ghost" href="mailto:tokyraselison.nantenaina@gmail.com?subject=Free%20scan%20for%20my%20store">Get a free scan</a>
     </div>
     <div class="ticket" aria-label="Example of a catalog check">
       <h4>Example check</h4>
@@ -95,7 +97,7 @@
 
 <section>
   <div class="wrap">
-    <h2>What I find</h2>
+    <h2>What it finds</h2>
     <div class="three">
       <div class="card">
         <h3>Two items, one SKU</h3>
@@ -117,11 +119,11 @@
   <div class="wrap">
     <h2>How it works</h2>
     <ol class="steps">
-      <li><div><strong>You give me your store address.</strong> I only read what any shopper can see. No login, no app to install.</div></li>
-      <li><div><strong>I check every product page.</strong> Each error is checked twice before it reaches you.</div></li>
+      <li><div><strong>You enter your store address.</strong> Catalog Medic reads only what any shopper can see. No login, no app to install.</div></li>
+      <li><div><strong>The software scans every product page.</strong> Each error is checked twice before it reaches you.</div></li>
       <li><div><strong>You get one file to import into Shopify,</strong> plus a list of every fix and the reason for it. Nothing changes in your store until you import it.</div></li>
     </ol>
-    <p class="fine">I never invent a fact. Every word comes from your own pages. When a page lacks something shoppers ask, like a size or a yarn length, I list it for you to fill in.</p>
+    <p class="fine">Catalog Medic never invents a fact. Every word comes from your own pages. When a page lacks something shoppers ask, like a size or a yarn length, it lists it for you to fill in.</p>
   </div>
 </section>
 
@@ -137,7 +139,7 @@
         <li>Back in 24 hours</li>
         <li>Not happy? Full refund within 14 days</li>
       </ul>
-      <p class="fine">Bigger catalog? <a href="mailto:tokyraselison.nantenaina@gmail.com?subject=Large%20catalog">Email me</a> first.</p>
+      <p class="fine">Bigger catalog? <a href="mailto:tokyraselison.nantenaina@gmail.com?subject=Large%20catalog">Email us</a> first.</p>
     </div>
     <form class="buy" id="buy" novalidate>
       <label for="store">Your store address</label>
@@ -149,26 +151,10 @@
   </div>
 </section>
 
-<section>
-  <div class="wrap legal">
-    <div id="terms">
-      <h3>Terms</h3>
-      <p>Catalog Medic is a service by Toky Raselison. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
-      <p>One payment covers one store and up to 2,000 products. The fixes are delivered as a file you choose to import.</p>
-    </div>
-    <div id="refunds">
-      <h3>Refunds</h3>
-      <p>If the work does not help you, ask within 14 days of payment and you get a full refund. Write to the email below or reply to your Paddle receipt.</p>
-    </div>
-    <div id="privacy">
-      <h3>Privacy</h3>
-      <p>I read only the public pages of your store. I keep your email and store address to deliver the work and answer you. Paddle handles your payment details. I never sell or share your data.</p>
-    </div>
-  </div>
-</section>
-
 <footer>
-  <div class="wrap">Catalog Medic, by Toky Raselison · <a href="mailto:tokyraselison.nantenaina@gmail.com">tokyraselison.nantenaina@gmail.com</a></div>
+  <div class="wrap">Catalog Medic is a Whaper product, operated by Toky Raselison · <a href="mailto:tokyraselison.nantenaina@gmail.com">tokyraselison.nantenaina@gmail.com</a>
+    <nav><a href="terms.html">Terms and Conditions</a><a href="refunds.html">Refund Policy</a><a href="privacy.html">Privacy Policy</a></nav>
+  </div>
 </footer>
 
 <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>

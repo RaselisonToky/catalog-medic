@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catalog Medic: find and fix the errors in your Shopify catalog</title>
+<meta name="description" content="I read every product page in your Shopify store, find the wrong SKUs, the copied pages and the empty ones, then fix them. Back in 24 hours.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111'/%3E%3Cpath d='M13 7h6v6h6v6h-6v6h-6v-6H7v-6h6z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  :root { --ink: #111; --soft: #555; --line: #e2e2e2; --paper: #fff; --tint: #f6f6f4; --bad: #c62828; --ok: #1a7f37; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 18px/1.6 -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 24px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .brand { font-weight: 700; letter-spacing: -0.01em; display: flex; align-items: center; gap: 10px; }
+  .mark { width: 22px; height: 22px; background: var(--ink); position: relative; border-radius: 2px; }
+  .mark::before, .mark::after { content: ""; position: absolute; background: #fff; }
+  .mark::before { left: 9px; top: 4px; width: 4px; height: 14px; }
+  .mark::after { left: 4px; top: 9px; width: 14px; height: 4px; }
+  header.top a { color: var(--ink); font-size: 15px; }
+  .hero { padding: 72px 0 56px; display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 54px; line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 22px; }
+  .lede { font-size: 20px; color: var(--soft); margin: 0 0 28px; }
+  .cta { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; font-weight: 600; padding: 15px 22px; border-radius: 4px; border: 0; font-size: 17px; cursor: pointer; }
+  .cta:hover { background: #333; }
+  .ghost { margin-left: 14px; color: var(--ink); font-size: 16px; }
+  .ticket { border: 1px solid var(--line); border-radius: 4px; background: var(--tint); padding: 22px; font-size: 15px; }
+  .ticket .row { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #d4d4d0; }
+  .ticket .row:last-child { border-bottom: 0; }
+  .ticket .k { color: var(--soft); }
+  .ticket .v { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 14px; }
+  .ticket .bad { color: var(--bad); font-weight: 600; }
+  .ticket h4 { margin: 0 0 6px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--soft); }
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  h2 { font-family: Georgia, "Times New Roman", serif; font-size: 34px; line-height: 1.15; margin: 0 0 26px; letter-spacing: -0.01em; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .card { border: 1px solid var(--line); border-radius: 4px; padding: 22px; }
+  .card h3 { margin: 0 0 8px; font-size: 19px; }
+  .card p { margin: 0; color: var(--soft); font-size: 16px; }
+  .steps { counter-reset: s; list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; }
+  .steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; align-items: start; }
+  .steps li::before { content: counter(s); width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 4px; display: grid; place-items: center; font-weight: 700; font-size: 15px; }
+  .price { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .amount { font-family: Georgia, serif; font-size: 64px; font-weight: 700; line-height: 1; margin: 0 0 6px; }
+  .amount small { font-size: 20px; color: var(--soft); font-weight: 400; font-family: inherit; }
+  ul.list { padding-left: 20px; margin: 18px 0 0; }
+  ul.list li { margin: 6px 0; }
+  form.buy { border: 1px solid var(--line); border-radius: 4px; padding: 24px; }
+  form.buy label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 8px; }
+  form.buy input { width: 100%; font: inherit; font-size: 17px; padding: 12px 14px; border: 1px solid #bdbdbd; border-radius: 4px; margin-bottom: 14px; }
+  form.buy input:focus { outline: 2px solid var(--ink); outline-offset: 1px; }
+  form.buy .cta { width: 100%; }
+  .fine { font-size: 14px; color: var(--soft); margin: 12px 0 0; }
+  .status { font-size: 15px; margin: 12px 0 0; min-height: 1em; }
+  .status.ok { color: var(--ok); }
+  .status.bad { color: var(--bad); }
+  .legal { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; font-size: 15px; color: var(--soft); }
+  .legal h3 { color: var(--ink); font-size: 16px; margin: 0 0 8px; }
+  .legal p { margin: 0 0 8px; }
+  footer { padding: 30px 0 50px; border-top: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  a { color: inherit; }
+  @media (max-width: 820px) {
+    .hero, .price { grid-template-columns: 1fr; }
+    .three, .legal { grid-template-columns: 1fr; }
+    h1 { font-size: 40px; }
+    .hero { padding: 48px 0 40px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><span class="mark" aria-hidden="true"></span>Catalog Medic</div>
+    <a href="#price">$299, one time</a>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Your catalog has mistakes that ship the wrong item.</h1>
+      <p class="lede">I read every product page in your Shopify store. I find the wrong SKUs, the pages copied from another product, and the empty ones. Then I fix them and rewrite the weak pages. Back in 24 hours.</p>
+      <a class="cta" href="#price">Fix my catalog</a>
+      <a class="ghost" href="mailto:tokyraselison.nantenaina@gmail.com?subject=Free%20check%20for%20my%20store">Get 3 errors free</a>
+    </div>
+    <div class="ticket" aria-label="Example of a catalog check">
+      <h4>Example check</h4>
+      <div class="row"><span class="k">Assist hooks, size #3</span><span class="v">SKU TE-1033</span></div>
+      <div class="row"><span class="k">Assist hooks, size #11</span><span class="v bad">SKU TE-1033</span></div>
+      <div class="row"><span class="k">Blue mug page</span><span class="v bad">lists the red mug</span></div>
+      <div class="row"><span class="k">Silk yarn, 18 colors</span><span class="v bad">0 words</span></div>
+      <div class="row"><span class="k">Fixed and rewritten</span><span class="v">within 24 h</span></div>
+    </div>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>What I find</h2>
+    <div class="three">
+      <div class="card">
+        <h3>Two items, one SKU</h3>
+        <p>Size 11 shares the SKU of size 3. The customer orders 11 and gets 3. Your stock count is wrong for both.</p>
+      </div>
+      <div class="card">
+        <h3>Copied pages</h3>
+        <p>A new page was made from an old one and never changed. It sells one thing and describes another.</p>
+      </div>
+      <div class="card">
+        <h3>Empty or thin pages</h3>
+        <p>A product with no words, or one line from the maker. Shoppers leave, and Google skips it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><div><strong>You give me your store address.</strong> I only read what any shopper can see. No login, no app to install.</div></li>
+      <li><div><strong>I check every product page.</strong> Each error is checked twice before it reaches you.</div></li>
+      <li><div><strong>You get one file to import into Shopify,</strong> plus a list of every fix and the reason for it. Nothing changes in your store until you import it.</div></li>
+    </ol>
+    <p class="fine">I never invent a fact. Every word comes from your own pages. When a page lacks something shoppers ask, like a size or a yarn length, I list it for you to fill in.</p>
+  </div>
+</section>
+
+<section id="price">
+  <div class="wrap price">
+    <div>
+      <h2>One price</h2>
+      <p class="amount">$299 <small>one time</small></p>
+      <ul class="list">
+        <li>Every product page checked, up to 2,000 products</li>
+        <li>Wrong SKUs, copied pages and empty pages fixed</li>
+        <li>Weak pages rewritten, with a Google title and description</li>
+        <li>Back in 24 hours</li>
+        <li>Not happy? Full refund within 14 days</li>
+      </ul>
+      <p class="fine">Bigger catalog? <a href="mailto:tokyraselison.nantenaina@gmail.com?subject=Large%20catalog">Email me</a> first.</p>
+    </div>
+    <form class="buy" id="buy" novalidate>
+      <label for="store">Your store address</label>
+      <input id="store" name="store" type="text" inputmode="url" autocomplete="url" placeholder="yourstore.com" required>
+      <button class="cta" type="submit">Fix my catalog, $299</button>
+      <p class="status" id="status" role="status"></p>
+      <p class="fine">Secure checkout by Paddle. Card, PayPal, Apple Pay and Google Pay.</p>
+    </form>
+  </div>
+</section>
+
+<section>
+  <div class="wrap legal">
+    <div id="terms">
+      <h3>Terms</h3>
+      <p>Catalog Medic is a service by Toky Raselison. Our order process is conducted by our online reseller Paddle.com. Paddle.com is the Merchant of Record for all our orders. Paddle provides all customer service inquiries and handles returns.</p>
+      <p>One payment covers one store and up to 2,000 products. The fixes are delivered as a file you choose to import.</p>
+    </div>
+    <div id="refunds">
+      <h3>Refunds</h3>
+      <p>If the work does not help you, ask within 14 days of payment and you get a full refund. Write to the email below or reply to your Paddle receipt.</p>
+    </div>
+    <div id="privacy">
+      <h3>Privacy</h3>
+      <p>I read only the public pages of your store. I keep your email and store address to deliver the work and answer you. Paddle handles your payment details. I never sell or share your data.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Catalog Medic, by Toky Raselison · <a href="mailto:tokyraselison.nantenaina@gmail.com">tokyraselison.nantenaina@gmail.com</a></div>
+</footer>
+
+<script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
+<script>
+(() => {
+  const price = "pri_01ma1dqkgqgwgedw2age10dcam";
+  const status = document.getElementById("status");
+  const form = document.getElementById("buy");
+  const say = (text, tone) => { status.textContent = text; status.className = "status" + (tone ? " " + tone : ""); };
+  if (!window.Paddle) { say("The checkout is unavailable right now. Please email me.", "bad"); return; }
+  window.Paddle.Initialize({
+    token: "live_8c51f506334effab5831433a8c7",
+    checkout: { settings: { displayMode: "overlay", variant: "one-page", theme: "light" } },
+    eventCallback: (event) => {
+      if (event.name === "checkout.completed") {
+        form.reset();
+        say("Paid, thank you. Your fixes arrive by email within 24 hours.", "ok");
+      }
+    },
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const store = form.store.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
+    if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(store)) { say("Please enter your store address, like yourstore.com.", "bad"); form.store.focus(); return; }
+    say("");
+    window.Paddle.Checkout.open({ items: [{ priceId: price, quantity: 1 }], customData: { app: "catalog-medic", store } });
+  });
+})();
+</script>
+</body>
+</html>

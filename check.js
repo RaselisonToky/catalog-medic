@@ -169,6 +169,7 @@
     run(store);
   });
 
+  if (new URLSearchParams(location.search).get("paid") === "1") say("<strong>Payment received, thank you.</strong> Your fixes arrive by email within 24 hours.");
   const preset = new URLSearchParams(location.search).get("store");
   if (preset) {
     form.site.value = clean(preset);

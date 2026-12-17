@@ -125,6 +125,7 @@
     document.getElementById("fixAll").addEventListener("click", () => {
       const buy = document.getElementById("buy");
       buy.store.value = host;
+      buy.scrollIntoView({ behavior: "smooth", block: "center" });
       buy.requestSubmit();
     });
   };

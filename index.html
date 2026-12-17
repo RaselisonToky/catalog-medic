@@ -195,11 +195,16 @@
   const status = document.getElementById("status");
   const form = document.getElementById("buy");
   const say = (text, tone) => { status.textContent = text; status.className = "status" + (tone ? " " + tone : ""); };
+  let opened = false;
+  let watch = 0;
+  const fallback = () => say("The checkout did not open. Email tokyraselison.nantenaina@gmail.com with your store address and you get a secure Paddle payment link.", "bad");
   if (!window.Paddle) { say("The checkout is unavailable right now. Please email me.", "bad"); return; }
   window.Paddle.Initialize({
     token: "live_8c51f506334effab5831433a8c7",
     checkout: { settings: { displayMode: "overlay", variant: "one-page", theme: "light" } },
     eventCallback: (event) => {
+      if (event.name === "checkout.loaded") { opened = true; clearTimeout(watch); }
+      if (event.name === "checkout.error") fallback();
       if (event.name === "checkout.completed") {
         form.reset();
         say("Paid, thank you. Your fixes arrive by email within 24 hours.", "ok");
@@ -211,6 +216,9 @@
     const store = form.store.value.trim().replace(/^https?:\/\//i, "").replace(/\/.*$/, "").toLowerCase();
     if (!/^[a-z0-9-]+(\.[a-z0-9-]+)+$/.test(store)) { say("Please enter your store address, like yourstore.com.", "bad"); form.store.focus(); return; }
     say("");
+    opened = false;
+    clearTimeout(watch);
+    watch = setTimeout(() => { if (!opened) fallback(); }, 8000);
     window.Paddle.Checkout.open({ items: [{ priceId: price, quantity: 1 }], customData: { app: "catalog-medic", store } });
   });
 })();
